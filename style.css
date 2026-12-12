@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 
 /* ================= GLOBAL SETTINGS ================= */
 
+=======
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
 * {
     box-sizing: border-box;
     margin: 0;
@@ -165,26 +168,47 @@ button:hover {
     font-size: 12px;
 }
 
+<<<<<<< HEAD
 /* ================= PART 4: SECTION HEADING ================= */
 
 .section-heading {
+=======
+.section-heading
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
+<<<<<<< HEAD
 .section-heading h2 {
+=======
+.section-heading h2
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 26px;
     margin-bottom: 8px;
 }
 
+<<<<<<< HEAD
 .section-heading p {
     color: #91a8c5;
 }
 
 .live-tag {
     color: #39d6a0;
+=======
+.section-heading p
+{
+    color: #91a8c5;
+}
+
+.live-tag
+{
+    color:#39d6a0;
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #12382f;
     padding: 9px 13px;
     border-radius: 20px;
@@ -192,6 +216,7 @@ button:hover {
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* ================= PART 4: COMMON PANEL STYLING ================= */
 
 .panel {
@@ -201,6 +226,23 @@ button:hover {
 }
 
 .panel-title {
+=======
+.panel
+{
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+    border: 1px solid #2a4262;
+    border-radius: 7px;
+    background-color: #324a63;
+     background: #14243a;
+    border: 1px solid #2a4262;
+    border-radius: 12px;
+}
+
+.panel-title
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -208,19 +250,34 @@ button:hover {
     margin-bottom: 20px;
 }
 
+<<<<<<< HEAD
 .panel-title h2, .panel h2 {
+=======
+.panel-title h2, .panel h2
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 17px;
     margin-bottom: 7px;
 }
 
+<<<<<<< HEAD
 .panel-title p {
+=======
+.panel-title p
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     color: #91a8c5;
     font-size: 12px;
 }
 
+<<<<<<< HEAD
 /* ================= PART 4: SEARCH AND TABLE ================= */
 
 #rover-search, .metric-heading select {
+=======
+#rover-search
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #0b1627;
     border: 1px solid #2a4262;
     color: white;
@@ -228,30 +285,52 @@ button:hover {
     border-radius: 7px;
 }
 
+<<<<<<< HEAD
 .table-container {
     width: 100%;
     overflow-x: auto;
 }
 
 table {
+=======
+.table-container
+{
+    width: 100%;
+    overflow-x: auto;
+}
+table
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
 }
 
+<<<<<<< HEAD
 th, td {
+=======
+th,td 
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     padding: 14px 12px;
     border-bottom: 1px solid #2a4262;
     text-align: left;
     font-size: 12px;
 }
 
+<<<<<<< HEAD
 th {
     color: #91a8c5;
+=======
+th
+{
+    color:#91a8c5;
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 10px;
     letter-spacing: 1px;
 }
 
+<<<<<<< HEAD
 td {
     color: #dce8f8;
 }
@@ -265,10 +344,30 @@ tbody tr:hover {
 }
 
 tbody tr.selected-row {
+=======
+td
+{
+    color: #dce8f8;
+}
+
+tbody tr
+{
+    cursor: pointer;
+}
+
+tbody tr:hover
+{
+    background: #1b304b
+}
+
+tbody tr.selected-row
+{
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #254568;
     outline: 1px solid #438cff;
 }
 
+<<<<<<< HEAD
 tbody td:nth-child(3) {
     color: #39d6a0;
     font-weight: bold;
@@ -392,3 +491,5 @@ tbody td:nth-child(3) {
     }
 
 }
+=======
+>>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
