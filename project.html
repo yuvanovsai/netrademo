@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <style>
+    /* Reusable design tokens */
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent-color: #0bf513;
+      --bg-color: #f4f6fb;
+      --card-bg: #ffffff;
+      --text-color: #20243a;
+      --muted-color: #687086;
+      --border-color: #e4e7ef;
+      --shadow: 0 8px 24px rgba(31, 41, 55, .08);
+      --radius: 16px;
+      --space: 20px;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --primary-color: #a5b4fc;
+      --primary-hover: #c7d2fe;
+      --accent-color: #fbbf24;
+      --bg-color: #111827;
+      --card-bg: #1f2937;
+      --text-color: #f3f4f6;
+      --muted-color: #aab3c5;
+      --border-color: #374151;
+      --shadow: 0 8px 24px rgba(0, 0, 0, .22);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      transition: background .3s ease, color .3s ease;
+    }
+
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(24, 118, 173, 0.597);
+    }
+    .header-inner {
+      max-width: 1180px;
+      min-height: 76px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center;
+      background: var(--primary-color); color: white;
+      font-size: 23px; font-weight: 800;
+    }
+    .brand h1 { margin: 0; font-size: 19px; letter-spacing: -.4px; }
+    .brand small { color: var(--muted-color); font-size: 12px; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a {
+      text-decoration: none; color: var(--muted-color);
+      font-size: 14px; font-weight: 600;
+      transition: color .2s ease;
+    }
+    nav a:hover, nav a:focus { color: var(--primary-color); }
+    button {
+      border: 0; cursor: pointer; font: inherit;
+      transition: transform .2s ease, background .2s ease;
+    }
+    button:hover { transform: translateY(-2px); }
+    .theme-btn {
+      padding: 10px 15px; border-radius: 10px;
+      color: white; background: var(--primary-color);
+      font-size: 13px; font-weight: 700;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .theme-btn { color: #172033; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 34px 24px 56px; }
+    .welcome {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 16px; margin-bottom: 25px;
+    }
+    .welcome h2 { margin: 0 0 7px; font-size: clamp(25px, 4vw, 34px); }
+    .welcome p { margin: 0; color: var(--muted-color); }
+    .date-pill {
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 999px; padding: 9px 14px; color: var(--muted-color);
+      font-size: 13px; white-space: nowrap;
+    }
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 30px 0 15px;
+    }
+    .section-heading h3 { margin: 0; font-size: 19px; }
+    .section-heading span { color: var(--muted-color); font-size: 13px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space);
+      container-type: inline-size;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 21px;
+      box-shadow: var(--shadow);
+      min-height: 215px;
+      animation: card-enter .65s both;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:nth-child(2) { animation-delay: .08s; }
+    .card:nth-child(3) { animation-delay: .16s; }
+    .card:nth-child(4) { animation-delay: .24s; }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(31, 41, 55, .13);
+      border-color: var(--primary-color);
+    }
+    .card:has(.status-alert) { border-top: 4px solid var(--accent-color); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 23px;
+      background: color-mix(in srgb, var(--primary-color) 13%, transparent);
+    }
+    .tag {
+      border-radius: 999px; padding: 6px 9px;
+      font-size: 11px; font-weight: 700;
+      color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    }
+    .card h4 { margin: 17px 0 7px; font-size: 17px; }
+    .card p { color: var(--muted-color); font-size: 13px; line-height: 1.6; margin: 0; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--border-color);
+      color: var(--muted-color); font-size: 12px;
+    }
+    .card-footer a { color: var(--primary-color); font-weight: 700; text-decoration: none; }
+    .status-alert { color: #d97706 !important; font-weight: 700; }
+
+    /* Container query: card layout responds to its own container width */
+    @container (max-width: 760px) {
+      .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @container (max-width: 430px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    .bottom-panel {
+      margin-top: 28px; padding: 22px;
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .bottom-panel h3 { margin: 0 0 14px; font-size: 17px; }
+    .activity {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid var(--border-color);
+      color: var(--muted-color); font-size: 13px;
+    }
+    .activity:last-child { border-bottom: 0; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary-color); }
+    footer { text-align: center; color: var(--muted-color); font-size: 12px; padding: 22px; }
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 720px) {
+      .header-inner { flex-wrap: wrap; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+      nav a { font-size: 12px; }
+      .welcome { align-items: start; flex-direction: column; }
+      .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      main { padding: 25px 15px 40px; }
+      .header-inner { padding: 12px 15px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .theme-btn { padding: 9px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>Campus Culture</h1>
+          <small>Smart Campus Dashboard</small>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="welcome">
+      <div>
+        <h2>Hello Student! 👋</h2>
+        <p>Chech what happening around you</p>
+      </div>
+      <div class="date-pill" id="todayDate">📅 Loading date...</div>
+    </section>
+
+    <div class="section-heading" id="events">
+      <h3>Campus at a glance</h3>
+      <span>Stay informed • Stay connected</span>
+    </div>
+
+    <section class="dashboard-grid" aria-label="Campus information cards">
+      <article class="card">
+        <div class="card-top"><div class="card-icon">📅</div><span class="tag">UPCOMING</span></div>
+        <h4>Campus Events</h4>
+        <p>Join Tech Fest 2026, cultural programs, workshops and exciting campus activities.</p>
+        <div class="card-footer"><span>3 upcoming events</span><a href="#activity">Explore →</a></div>
+      </article>
+
+      <article class="card" id="clubs">
+        <div class="card-top"><div class="card-icon">🎓</div><span class="tag">JOIN NOW</span></div>
+        <h4>Student Clubs</h4>
+        <p>Discover coding, robotics, photography, music and other student communities.</p>
+        <div class="card-footer"><span>12 active clubs</span><a href="#activity">View clubs →</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="card-icon">📢</div><span class="tag">IMPORTANT</span></div>
+        <h4>Announcements</h4>
+        <p class="status-alert">Exam registration closes this Friday.</p>
+        <p style="margin-top:6px">Check the notice board regularly for the latest university updates.</p>
+        <div class="card-footer"><span>2 new notices</span><a href="#activity">Read more →</a></div>
+      </article>
+
+      <article class="card" id="services">
+        <div class="card-top"><div class="card-icon">🏫</div><span class="tag">AVAILABLE</span></div>
+        <h4>Campus Services</h4>
+        <p>Quick access to the library, transport information, help desk and student support.</p>
+        <div class="card-footer"><span>All services online</span><a href="#activity">Open services →</a></div>
+      </article>
+    </section>
+
+    <section class="bottom-panel" id="activity">
+      <h3>Recent Campus Updates</h3>
+      <div class="activity"><span class="dot"></span><span>Library hours extended until 8:00 PM this week.</span></div>
+      <div class="activity"><span class="dot"></span><span>Registration is open for the annual Tech Fest.</span></div>
+      <div class="activity"><span class="dot"></span><span>Student club membership applications are available now.</span></div>
+    </section>
+  </main>
+
+  <footer>  Campus Culture</footer>
+
+  <script>
+    const page = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Restore the previously selected theme, if available.
+    const savedTheme = localStorage.getItem("campus-theme");
+    if (savedTheme === "dark") page.setAttribute("data-theme", "dark");
+
+    function updateThemeButton() {
+      const isDark = page.getAttribute("data-theme") === "dark";
+      themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = page.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      page.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("campus-theme", nextTheme);
+      updateThemeButton();
+    });
+
+    document.getElementById("todayDate").textContent =
+      "📅 " + new Date().toLocaleDateString("en-IN", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+    updateThemeButton();
+  </script>
+</body>
+</html>
