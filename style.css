@@ -1,16 +1,11 @@
-<<<<<<< HEAD
-
-/* ================= GLOBAL SETTINGS ================= */
-
-=======
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
+/* ================= PART 2: GLOBAL RESET ================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Smooth navigation scrolling */
+/* Smooth navigation scrolling (Part 2 PDF rule). */
 html {
     scroll-behavior: smooth;
 }
@@ -19,8 +14,7 @@ button, input, select {
     font-family: inherit;
 }
 
-/* ================= BASE PAGE THEME ================= */
-
+/* Base page theme */
 body {
     background: #08111f;
     color: #edf4ff;
@@ -29,7 +23,6 @@ body {
 }
 
 /* ================= PART 2: HEADER STYLING ================= */
-
 .topbar {
     background: #111f34;
     min-height: 82px;
@@ -116,17 +109,18 @@ button:hover {
 }
 
 /* ================= PART 3: MAIN PAGE ================= */
-
+/* Adds space between the header and all dashboard content. */
 .page {
     padding: 35px 5%;
 }
 
+/* Gives descriptions in the main area a soft blue-grey color. */
 .page p {
     color: #91a8c5;
 }
 
 /* ================= PART 3: KPI CARDS ================= */
-
+/* display: grid creates the layout; repeat(4, 1fr) makes four equal columns. */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -134,22 +128,26 @@ button:hover {
     margin-bottom: 30px;
 }
 
+/* Shared rule: applies to KPI cards now and to panels added in Part 4. */
 .kpi-card, .panel {
     background: #14243a;
     border: 1px solid #2a4262;
     border-radius: 12px;
 }
 
+/* Space inside a card and a smooth transition when it is hovered. */
 .kpi-card {
     padding: 22px;
     transition: 0.2s;
 }
 
+/* Lifts the card 3 pixels when the mouse points at it. */
 .kpi-card:hover {
     border-color: #438cff;
     transform: translateY(-3px);
 }
 
+/* Small uppercase KPI label. */
 .kpi-card span {
     color: #91a8c5;
     font-size: 10px;
@@ -157,58 +155,40 @@ button:hover {
     font-weight: bold;
 }
 
+/* Large KPI number, which JavaScript will update in later parts. */
 .kpi-card h2 {
     color: #54a5ff;
     font-size: 29px;
     margin: 14px 0 8px;
 }
 
+/* Small description below the number. */
 .kpi-card p {
     color: #91a8c5;
     font-size: 12px;
 }
 
-<<<<<<< HEAD
-/* ================= PART 4: SECTION HEADING ================= */
 
+/* ================= PART 4: SECTION HEADING ================= */
+/* Arranges the title on the left and live indicator on the right. */
 .section-heading {
-=======
-.section-heading
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
-<<<<<<< HEAD
 .section-heading h2 {
-=======
-.section-heading h2
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 26px;
     margin-bottom: 8px;
 }
 
-<<<<<<< HEAD
 .section-heading p {
     color: #91a8c5;
 }
 
 .live-tag {
     color: #39d6a0;
-=======
-.section-heading p
-{
-    color: #91a8c5;
-}
-
-.live-tag
-{
-    color:#39d6a0;
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #12382f;
     padding: 9px 13px;
     border-radius: 20px;
@@ -216,9 +196,8 @@ button:hover {
     white-space: nowrap;
 }
 
-<<<<<<< HEAD
 /* ================= PART 4: COMMON PANEL STYLING ================= */
-
+/* Background, border and radius are already defined in Part 3. */
 .panel {
     padding: 22px;
     margin-bottom: 20px;
@@ -226,23 +205,6 @@ button:hover {
 }
 
 .panel-title {
-=======
-.panel
-{
-    padding: 22px;
-    margin-bottom: 20px;
-    min-width: 0;
-    border: 1px solid #2a4262;
-    border-radius: 7px;
-    background-color: #324a63;
-     background: #14243a;
-    border: 1px solid #2a4262;
-    border-radius: 12px;
-}
-
-.panel-title
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -250,34 +212,18 @@ button:hover {
     margin-bottom: 20px;
 }
 
-<<<<<<< HEAD
 .panel-title h2, .panel h2 {
-=======
-.panel-title h2, .panel h2
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 17px;
     margin-bottom: 7px;
 }
 
-<<<<<<< HEAD
 .panel-title p {
-=======
-.panel-title p
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     color: #91a8c5;
     font-size: 12px;
 }
 
-<<<<<<< HEAD
 /* ================= PART 4: SEARCH AND TABLE ================= */
-
 #rover-search, .metric-heading select {
-=======
-#rover-search
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #0b1627;
     border: 1px solid #2a4262;
     color: white;
@@ -285,56 +231,36 @@ button:hover {
     border-radius: 7px;
 }
 
-<<<<<<< HEAD
+/* Allows wide tables to scroll within the panel. */
 .table-container {
     width: 100%;
     overflow-x: auto;
 }
 
 table {
-=======
-.table-container
-{
-    width: 100%;
-    overflow-x: auto;
-}
-table
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
 }
 
-<<<<<<< HEAD
 th, td {
-=======
-th,td 
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     padding: 14px 12px;
     border-bottom: 1px solid #2a4262;
     text-align: left;
     font-size: 12px;
 }
 
-<<<<<<< HEAD
 th {
     color: #91a8c5;
-=======
-th
-{
-    color:#91a8c5;
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     font-size: 10px;
     letter-spacing: 1px;
 }
 
-<<<<<<< HEAD
 td {
     color: #dce8f8;
 }
 
+/* Row hover and example selected-row styling. */
 tbody tr {
     cursor: pointer;
 }
@@ -344,30 +270,10 @@ tbody tr:hover {
 }
 
 tbody tr.selected-row {
-=======
-td
-{
-    color: #dce8f8;
-}
-
-tbody tr
-{
-    cursor: pointer;
-}
-
-tbody tr:hover
-{
-    background: #1b304b
-}
-
-tbody tr.selected-row
-{
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
     background: #254568;
     outline: 1px solid #438cff;
 }
 
-<<<<<<< HEAD
 tbody td:nth-child(3) {
     color: #39d6a0;
     font-weight: bold;
@@ -379,17 +285,10 @@ tbody td:nth-child(3) {
     margin-top: 12px;
 }
 
-/* ================= PART 5: ROVER MEDIA SECTION ================= */
-
-.media-panel {
-    margin-top: 25px;
-}
-
 .media-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 20px;
+    gap: 16px;
 }
 
 .media-card {
@@ -397,44 +296,24 @@ tbody td:nth-child(3) {
     overflow: hidden;
     background: #0b1627;
     border: 1px solid #2a4262;
-    border-radius: 12px;
-    padding: 15px;
-    transition: 0.2s;
-}
-
-.media-card:hover {
-    border-color: #438cff;
-}
-
-.media-card h3 {
-    color: #ffffff;
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-
-/* Rover image */
-
-.media-card img {
-    display: block;
-    width: 100%;
-    height: 280px;
-    object-fit: contain;
-    background: #08111f;
     border-radius: 8px;
 }
 
-/* Rover demonstration video */
-
+.media-card img,
 .media-card video {
     display: block;
     width: 100%;
-    height: 280px;
-    object-fit: contain;
+    aspect-ratio: 16 / 9;
     background: #08111f;
-    border-radius: 8px;
 }
 
-/* Optional media caption */
+.media-card img {
+    object-fit: contain;
+}
+
+.media-card video {
+    object-fit: contain;
+}
 
 .media-caption {
     padding: 12px;
@@ -443,53 +322,8 @@ tbody td:nth-child(3) {
     margin: 0;
 }
 
-/* ================= RESPONSIVE DESIGN ================= */
-
-@media (max-width: 1000px) {
-
-    .topbar {
-        flex-wrap: wrap;
-    }
-
-    .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
 @media (max-width: 640px) {
-
-    .topbar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    nav {
-        flex-wrap: wrap;
-    }
-
-    .header-right {
-        flex-wrap: wrap;
-    }
-
-    .kpi-grid {
-        grid-template-columns: 1fr;
-    }
-
     .media-grid {
         grid-template-columns: 1fr;
     }
-
-    .section-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .panel {
-        padding: 15px;
-    }
-
 }
-=======
->>>>>>> 5815fe4cef88a9c0979f49efeb3d0edf28ee3760
